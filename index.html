@@ -26,13 +26,13 @@ h2{font-size:19px;line-height:1.3;margin:0}
 main{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1.08fr) minmax(0,1.1fr);gap:18px;align-items:stretch;height:clamp(560px,calc(100vh - 150px),780px)}
 /* 블록 상자 */
 #pal{background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
-#tabs{display:flex;flex-wrap:wrap;gap:6px}
+#pal h2 small{font-weight:400;font-size:14px;color:var(--mut)}.dw{display:none}#tabs{display:flex;flex-wrap:wrap;gap:6px}
 #tabs button{border:0;background:none;border-radius:8px;min-height:36px;padding:3px 10px;font-size:15px}
 #tabs button[aria-pressed=false]:hover{background:var(--line)}
 #bl h3{flex:1 0 100%;margin:8px 0 -2px;font-size:15px;font-weight:700}#bl h3:first-child{margin-top:0}#bl{position:relative;display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start;overflow-y:auto;padding:2px 2px 8px;flex:1}
 .b,.c{color:#fff;border:0;border-radius:10px;box-shadow:inset 0 -4px 0 #0003,inset 0 1px 0 #fff5;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .b{min-height:46px;padding:7px 14px 10px;font-weight:500;font-size:15px;text-align:left;cursor:grab;touch-action:pan-y;line-height:1.3}
-.b:hover,.c:hover{filter:brightness(1.1)}
+.b::before{content:"⠿";margin-right:5px;opacity:.75}#ghost::before{content:none}.b:hover,.c:hover{filter:brightness(1.1)}
 .b.on{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--line)}
 .life{background:#c02a63}.move{background:#0a55e0}.safe{background:#bf3a08}.cost{background:#6a3cc9}.env{background:#0b7448}.spot{background:#08708a}
 #ghost{position:fixed;z-index:50;left:0;top:0;pointer-events:none;rotate:-3deg;box-shadow:0 12px 24px #0006,inset 0 -4px 0 #0003;max-width:220px}
@@ -84,30 +84,36 @@ main{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1.08fr) minmax(
 #mn p{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--mut)}#mn p b{color:var(--ink);font-size:16px}#mn p a{color:var(--up)}
 #mn div{display:grid;gap:6px}#mn button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:none;text-align:left;padding:4px 14px;font-weight:500}
 #mn .p{background:var(--plus);color:#1b1a27;border:0}#mn .m{background:var(--minus);color:#fff;border:0}
-#now{display:none}
 @media(max-width:999px){
- body{padding-bottom:176px}
- main{display:flex;flex-direction:column;height:auto;gap:14px}
- #bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tr{overflow:visible;min-height:150px}#t2{grid-column:1/-1;max-height:none;min-height:0}.tl{grid-column:1/-1}
- #mp{flex:none;height:min(56vh,440px)}#mc{order:1}
- #pal{position:fixed;z-index:40;left:0;right:0;bottom:0;border-radius:16px 16px 0 0;padding:0 0 max(8px,env(safe-area-inset-bottom,0px));gap:4px;box-shadow:0 -6px 22px #0003;background:var(--soft)}
- #pal h2{display:none}
- #tabs,#bl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:12px}#tabs button{flex:none;min-height:44px}
- #bl{touch-action:pan-x;overflow-y:hidden;padding-block:2px 6px;flex:none}.b{flex:none;touch-action:pan-x;white-space:nowrap}
- #now{display:flex;width:100%;align-items:center;gap:8px;border:0;background:var(--pin);color:light-dark(#fff,#15141d);min-height:44px;padding:4px 16px;border-radius:16px 16px 0 0;text-align:left;font-size:15px}#now b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ main{display:flex;flex-direction:column;height:auto;gap:10px}
+ #bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tr{overflow:visible;min-height:110px}#t2{grid-column:1/-1;max-height:none;min-height:0}.tl{grid-column:1/-1}
+ #mp{flex:none;height:min(56vh,440px)}
+ #pal{position:sticky;top:0;z-index:40;margin-inline:calc(-1*max(16px,2vw));border-radius:0;padding:4px 0 6px;gap:2px;box-shadow:0 5px 12px #0002}
+ #pal h2{padding:4px max(16px,2vw) 0;font-size:16px}.sd{display:none}.dw{display:inline}
+ #tabs,#bl{overflow-x:auto;scrollbar-width:none;padding-inline:max(16px,2vw)}#tabs{flex-wrap:nowrap;gap:2px}#tabs button{flex:none}
+ #bl{touch-action:pan-x;overflow-y:hidden;padding-block:2px 4px;flex:none;display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;gap:6px;justify-content:start}.b{touch-action:pan-x;white-space:nowrap}
  #nt .in{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:560px){header p{font-size:15px;line-height:1.45}.tr{padding:10px}.tr h2 small{display:none}#t0 .c,#t1 .c,#t2 .c{width:100%}#t0 .c,#t1 .c{padding-left:9px}#t0 .x,#t1 .x{display:none}.c .k{min-width:40px}}
+@media(max-width:560px){
+ header .in{padding-block:10px 6px;gap:2px}h1{font-size:24px}header p{font-size:14px;line-height:1.4;flex-basis:100%}header p span{display:none}
+ .pr{gap:6px;padding-bottom:8px}.pr button{min-height:34px;padding:2px 12px;font-size:14px}
+ #tabs button{min-height:32px;padding:2px 8px;font-size:14px}
+ .b{min-height:32px;padding:3px 9px 6px 7px;font-size:13px;border-radius:8px}
+ #bd{gap:8px}.tr{padding:8px;border-radius:12px;min-height:96px}.tr h2{font-size:15px;gap:5px;margin-bottom:6px}.tr h2 b{font-size:24px}#t0 h2 small,#t1 h2 small{display:none}.tr h2 small{font-size:13px}
+ .cs{gap:5px}.c{width:100%;border-radius:8px;padding:2px 3px 5px 8px}.c .nm{min-height:28px;padding:0;font-size:13px}.c .nm small{display:none}
+ .c .k,.c .x{min-width:32px;min-height:28px;font-size:13px;border-radius:6px}#t0 .x,#t1 .x{display:none}.c select{min-height:30px}
+ .em{font-size:14px;line-height:1.4}.tl p{flex-basis:100%}.tl .bt{min-height:36px;padding:3px 13px;font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><div class="in"><h1>파리 숙소 블록</h1><p>블록을 끌어 <b>더하기</b>나 <b>빼기</b> 칸에 놓으세요. 그 조합대로 파리와 주변 202곳의 점수를 매겨 숙소 잡기 좋은 동네를 찾습니다.</p></div></header>
+<header><div class="in"><h1>파리 숙소 블록</h1><p>블록을 끌어 <b>더하기</b>나 <b>빼기</b> 칸에 놓으세요. <span>그 조합대로 파리와 주변 202곳의 점수를 매겨 숙소 잡기 좋은 동네를 찾습니다.</span></p></div></header>
 <div class="in">
 <div class="pr" id="ps" role="group" aria-label="예시 조합"></div>
 <main>
-<section id="pal" aria-label="데이터 블록"><button id="now"><b id="nt1"></b><span>결과 보기</span></button><h2>데이터 블록</h2><div id="tabs" role="group" aria-label="블록 종류"></div><div id="bl"></div></section>
+<section id="pal" aria-label="데이터 블록"><h2>데이터 블록 <small>끌어서 <span class="sd">옆</span><span class="dw">아래</span> 칸에 놓으세요<span class="dw"> ↓</span></small></h2><div id="tabs" role="group" aria-label="블록 종류"></div><div id="bl"></div></section>
 <section id="bd" aria-label="내 점수식">
 <div class="tr" id="t0" data-t="0"><h2><b aria-hidden="true">+</b>더하기 <small>있으면 좋은 것</small></h2><div class="cs"></div></div>
 <div class="tr" id="t1" data-t="1"><h2><b aria-hidden="true">−</b>빼기 <small>피하고 싶은 것</small></h2><div class="cs"></div></div>
@@ -201,7 +207,7 @@ function card(o,j,pk){const A=S.b.filter(x=>x[1]<2),mx=Math.max(12,...top().slic
 function list(){const L=top(),s=sel!=null&&QM.get(sel);
  $('rs').textContent=!A0()?'더하기나 빼기 칸에 블록을 하나 이상 놓으면 추천 동네가 나옵니다.':L.length?`${L.length}곳을 점수 순으로 놓았습니다. 막대는 기본 50점에서 각 블록이 몇 점을 올리고 내렸는지 보여 줍니다.`:'꼭 맞아야 하는 조건에 맞는 동네가 없습니다. 기준을 늘리거나 블록을 빼 보세요.';
  $('li').innerHTML=(s&&A0()?card(s,s.r,1):'')+L.slice(0,qn).map((o,j)=>o.q==sel?'':card(o,j+1)).join('');$('more').hidden=L.length<=qn;
- const b=L[0],t=b?`1위 ${b.n} ${Math.round(b.S)}점`:A0()?'맞는 동네 없음':'블록을 놓아 주세요';$('best').innerHTML=b?`지금 1위 <b>${E(b.n)}</b> ${Math.round(b.S)}점`:t;$('nt1').textContent=t}
+ const b=L[0],t=b?`1위 ${b.n} ${Math.round(b.S)}점`:A0()?'맞는 동네 없음':'블록을 놓아 주세요';$('best').innerHTML=b?`지금 1위 <b>${E(b.n)}</b> ${Math.round(b.S)}점`:t;}
 // 지도
 const RP=['#e3e0f3','#bcc3ee','#8397e4','#4867d4','#16309c'],DK=['#2b2942','#34407a','#4260b4','#7497e6','#c6d8ff'],dark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e},sv=$('sv'),mp=$('mp');
@@ -241,9 +247,9 @@ let G=null,noClick=0;
 const zone=(x,y)=>{const e=document.elementFromPoint(x,y);if(!e||e.closest('#pal'))return null;return e.closest('.tr')};
 addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;noClick=0;const p=e.target.closest('.b'),c=e.target.closest('.c');if(!p&&!c||e.target.closest('select,.x,.k'))return;const el=p||c;G={el,id:e.pointerId,k:p?p.dataset.b:S.b[c.dataset.c][0],from:c?+c.dataset.c:null,x:e.clientX,y:e.clientY}});
 function lift(){const b=BK[G.k];G.g=document.createElement('div');G.g.id='ghost';G.g.className='b '+b.g;G.g.textContent=b.n;document.body.append(G.g);G.el.classList.add('lift');document.body.classList.add('dragging');shut();
- const r=$('bd').getBoundingClientRect(),lim=innerWidth<1000?innerHeight-176:innerHeight;if(G.from==null&&(r.top<0||T[1].getBoundingClientRect().top+90>lim))scrollBy({top:r.top-8,behavior:'instant'});tick()}
+ const r=$('bd').getBoundingClientRect(),q=$('pal').getBoundingClientRect(),cv=innerWidth<1000?q.height:0;if(G.from==null&&(r.top<(cv?q.bottom:0)-2||r.top+140>innerHeight))scrollBy({top:r.top-cv-8,behavior:'instant'});tick()}
 function hover(){if(!G?.g)return;G.g.style.transform=`translate(${G.cx-G.g.offsetWidth/2}px,${G.cy-G.g.offsetHeight-6}px)`;const z=zone(G.cx,G.cy);T.forEach(t=>t.classList.toggle('over',t==z))}
-function tick(){if(!G?.g)return;const lim=innerWidth<1000?innerHeight-176:innerHeight,y=G.cy;if(y<50)scrollBy(0,-9);else if(G.mvd&&y>lim-40&&y<lim)scrollBy(0,9);hover();G.t=requestAnimationFrame(tick)}
+function tick(){if(!G?.g)return;const y=G.cy;if(G.mvd&&y<50)scrollBy(0,-9);else if(G.mvd&&y>innerHeight-40)scrollBy(0,9);hover();G.t=requestAnimationFrame(tick)}
 addEventListener('pointermove',e=>{if(!G||e.pointerId!=G.id)return;G.cx=e.clientX;G.cy=e.clientY;if(!G.g){if(Math.hypot(e.clientX-G.x,e.clientY-G.y)<8)return;lift()}if(zone(G.cx,G.cy))G.mvd=1;hover();e.preventDefault()},{passive:false});
 const drop=e=>{if(!G||e.pointerId!=G.id)return;const g=G;G=null;if(!g.g)return;cancelAnimationFrame(g.t);g.g.remove();g.el.classList.remove('lift');document.body.classList.remove('dragging');T.forEach(t=>t.classList.remove('over'));noClick=1;setTimeout(()=>noClick=0,60);if(e.type!='pointerup')return;const z=zone(e.clientX,e.clientY);if(z)put(g.k,+z.dataset.t,g.from);else if(g.from!=null)out(g.from)};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
@@ -262,7 +268,7 @@ document.body.addEventListener('click',e=>{const t=e.target.closest('button');if
  else if(d.q!=null){sel=+d.q;paint();mp.scrollIntoView({block:'center'})}});
 document.body.addEventListener('change',e=>{const i=e.target.dataset.s;if(i!=null){const v=e.target.value;edit(()=>S.b[i][2]=v)}});
 $('zn').onchange=e=>{S.z=+e.target.value;sel=null;qn=6;run();fit()};
-$('un').onclick=()=>{if(UN.length){S.b=UN.pop();qn=6;run()}};$('cl').onclick=()=>edit(()=>S.b=[]);$('more').onclick=()=>{qn+=9;list()};$('now').onclick=()=>$('res').scrollIntoView();
+$('un').onclick=()=>{if(UN.length){S.b=UN.pop();qn=6;run()}};$('cl').onclick=()=>edit(()=>S.b=[]);$('more').onclick=()=>{qn+=9;list()};
 $('zi').onclick=()=>zoom(.6);$('zo').onclick=()=>zoom(1.6);$('zr').onclick=fit;
 let lw='';const ro=new ResizeObserver(()=>{const w=mp.clientWidth+'x'+mp.clientHeight;if(w!=lw){lw=w;fit()}});ro.observe(mp);
 addEventListener('resize',()=>{if(wide!=innerWidth>999)board()});const re=()=>{paint();view()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);const ob=new MutationObserver(re);ob.observe(document.documentElement,{attributeFilter:['data-theme']});
